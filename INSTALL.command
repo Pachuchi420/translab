@@ -1,6 +1,6 @@
 #!/bin/bash
 # ════════════════════════════════════════════════════════════════
-#  🎀 TikTok Scraper — One-Click Installer
+#  🎙 Audio Transcription Lab — One-Click Installer
 #  Double-click this file once to set everything up.
 # ════════════════════════════════════════════════════════════════
 
@@ -23,7 +23,7 @@ SCRIPT_DIR="$(pwd)"
 
 echo ""
 echo -e "${PINK}${BOLD}════════════════════════════════════════${RESET}"
-echo -e "${PINK}${BOLD}   🎀  TikTok Scraper Installer  🎀     ${RESET}"
+echo -e "${PINK}${BOLD}  🎙  Audio Transcription Lab Installer  ${RESET}"
 echo -e "${PINK}${BOLD}════════════════════════════════════════${RESET}"
 echo ""
 
@@ -67,6 +67,7 @@ else
 fi
 
 PYTHON=/opt/homebrew/bin/python3.13
+APP_FILE="$SCRIPT_DIR/translab.py"
 
 # ── 3. ffmpeg ─────────────────────────────────────────────────
 log "Checking for ffmpeg…"
@@ -79,22 +80,32 @@ else
 fi
 
 # ── 4. Python packages ────────────────────────────────────────
-log "Installing Python packages (customtkinter, yt-dlp)…"
-$PYTHON -m pip install --quiet --upgrade --break-system-packages customtkinter yt-dlp
-ok "customtkinter + yt-dlp installed"
+log "Upgrading pip…"
+$PYTHON -m pip install --upgrade pip --break-system-packages
+ok "pip upgraded"
 
-log "Installing parakeet-mlx (Apple Silicon transcription)…"
-$PYTHON -m pip install --quiet --upgrade --break-system-packages parakeet-mlx
-ok "parakeet-mlx installed"
+log "Installing Python dependencies from requirements.txt…"
+log "(this may take several minutes — WhisperX + Torch are large downloads)"
 
-log "Installing silero-vad + torch (for VAD speech filter)…"
-log "(this may take a few minutes on first run — torch is large)"
-$PYTHON -m pip install --quiet --upgrade --break-system-packages torch torchaudio silero-vad
-ok "silero-vad installed"
+$PYTHON -m pip install \
+    --upgrade \
+    --break-system-packages \
+    -r "$SCRIPT_DIR/requirements.txt"
+
+ok "All Python dependencies installed"
+
+# ── 4.5 Verify app file ───────────────────────────────────────
+log "Checking for translab.py…"
+
+if [[ ! -f "$APP_FILE" ]]; then
+    err "translab.py not found in:\n$SCRIPT_DIR"
+fi
+
+ok "translab.py found"
 
 # ── 5. Make launcher executable ───────────────────────────────
 log "Setting up app launcher…"
-chmod +x "$SCRIPT_DIR/Launch TikTok Scraper.command"
+chmod +x "$SCRIPT_DIR/Launch TransLab.command"
 ok "Launcher is ready"
 
 # ── Done ──────────────────────────────────────────────────────
@@ -103,7 +114,7 @@ echo -e "${PINK}${BOLD}═══════════════════
 echo -e "${GREEN}${BOLD}  ✅  Installation complete!             ${RESET}"
 echo -e "${PINK}${BOLD}════════════════════════════════════════${RESET}"
 echo ""
-echo -e "  👉  Double-click ${BOLD}'Launch TikTok Scraper.command'${RESET}"
+echo -e "  👉  Double-click ${BOLD}'Launch TransLab.command'${RESET}"
 echo -e "      to open the app anytime."
 echo ""
 echo "  (This window will close in 5 seconds…)"

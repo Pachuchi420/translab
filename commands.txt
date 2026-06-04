@@ -1,1 +1,1 @@
-chmod +x INSTALL.command "Launch TikTok Scraper.command"
+chmod +x INSTALL.command "run.command"

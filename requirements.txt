@@ -1,2 +1,27 @@
 pywebview>=4.4
+pyobjc>=10.3
+
 yt-dlp>=2024.1.1
+ffmpeg-python>=0.2.0
+
+parakeet-mlx>=0.4.0
+
+# WhisperX / alignment
+whisperx>=3.1.1
+faster-whisper>=1.1.0
+ctranslate2>=4.5.0
+transformers>=4.44.0
+huggingface-hub>=0.24.0
+sentencepiece>=0.2.0
+
+# Torch stack
+torch>=2.4.0
+torchaudio>=2.4.0
+
+# Voice activity detection
+silero-vad>=5.1.2
+
+# Audio processing
+soundfile>=0.12.1
+librosa>=0.10.2
+numpy>=1.26.0
